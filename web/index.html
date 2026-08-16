@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINTAGEPVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+    <!-- ======================= MENÚ PRINCIPAL ======================= -->
+    <div id="menu" class="view hidden">
+        <div class="menu-shell">
+            <div class="menu-window">
+                <header class="w-head">
+                    <div class="w-brand">VINTAGEPVP</div>
+                    <nav class="w-tabs">
+                        <button class="w-tab active" data-tab="jugar">JUGAR</button>
+                        <button class="w-tab" data-tab="crear">CREAR MATCH</button>
+                        <button class="w-tab" data-tab="ranking">RANKING</button>
+                    </nav>
+                    <div class="w-profile">
+                        <div class="profile-avatar"></div>
+                        <div class="profile-info">
+                            <span class="profile-name">—</span>
+                            <span class="profile-level">NVL. <span class="profile-level-num">01</span></span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="w-body">
+
+                    <!-- ============ JUGAR ============ -->
+                    <section id="tab-jugar" class="tab-panel active">
+                        <div class="panel-head">
+                            <h2 class="panel-title">JUGAR</h2>
+                            <span class="panel-sub">PARTIDAS DISPONIBLES</span>
+                        </div>
+
+                        <div class="filter-bar">
+                            <select id="filter-mode" class="fselect">
+                                <option value="">TIPO · TODAS</option>
+                            </select>
+                            <select id="filter-weapon" class="fselect">
+                                <option value="">ARMA · TODAS</option>
+                            </select>
+                            <select id="filter-map" class="fselect">
+                                <option value="">MAPA · TODAS</option>
+                            </select>
+                            <div class="fsearch">
+                                <svg viewBox="0 0 24 24" width="13" height="13"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                <input id="filter-search" type="text" placeholder="BUSCAR PARTIDA...">
+                            </div>
+                            <button class="icon-btn" data-action="requestLobby" title="Refrescar">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+
+                        <div id="match-list" class="match-list">
+                            <div class="loading-block"><span class="spinner"></span></div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="page-btn" id="page-prev">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <span class="page-info" id="page-info">1/1</span>
+                            <button class="page-btn" id="page-next">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ============ CREAR MATCH ============ -->
+                    <section id="tab-crear" class="tab-panel">
+                        <div class="panel-head">
+                            <h2 class="panel-title">CREAR MATCH</h2>
+                            <span class="panel-sub">CONFIGURA TU PARTIDA</span>
+                        </div>
+
+                        <div id="create-form" class="create-form">
+                            <label class="field-label">TIPO DE PARTIDA</label>
+                            <div id="create-modes" class="seg-grid"></div>
+
+                            <label class="field-label">ARMA</label>
+                            <div class="cselect">
+                                <span class="cselect-icon" id="weapon-icon"></span>
+                                <span class="cselect-label" id="weapon-label">—</span>
+                                <svg class="cselect-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <select id="create-weapon" class="cselect-native"></select>
+                            </div>
+
+                            <label class="field-label">MAPA</label>
+                            <div class="cselect">
+                                <span class="cselect-thumb" id="map-thumb">—</span>
+                                <span class="cselect-label" id="map-label">—</span>
+                                <svg class="cselect-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <select id="create-map" class="cselect-native"></select>
+                            </div>
+
+                            <label class="field-label">NÚMERO DE RONDAS</label>
+                            <div id="create-rounds" class="seg-grid seg-rounds"></div>
+
+                            <label class="field-label">PRIVACIDAD</label>
+                            <div class="seg seg-privacy" id="create-visibility">
+                                <button class="seg-btn active" data-vis="public">
+                                    <svg viewBox="0 0 24 24" width="13" height="13"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                                    PÚBLICA
+                                </button>
+                                <button class="seg-btn" data-vis="private">
+                                    <svg viewBox="0 0 24 24" width="13" height="13"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                                    PRIVADA
+                                </button>
+                            </div>
+                            <input id="create-password" class="finput hidden" type="password" placeholder="INTRODUCE UNA CONTRASEÑA.." maxlength="32" autocomplete="off">
+
+                            <button id="btn-create" class="btn btn-dark btn-block btn-big" data-action="createMatch">CREAR PARTIDA</button>
+                        </div>
+
+                        <!-- Lobby de la partida creada (dentro de CREAR MATCH) -->
+                        <div id="create-lobby" class="create-lobby hidden">
+                            <div class="lobby-meta">
+                                <span class="meta-badge" id="cl-mode">—</span>
+                                <span class="meta-badge" id="cl-map">—</span>
+                                <span class="meta-badge" id="cl-weapon">—</span>
+                                <span class="meta-badge">BEST OF <span id="cl-rounds">—</span></span>
+                                <span class="meta-badge meta-lock hidden" id="cl-lock">PRIVADA</span>
+                                <span class="meta-id">MATCH #<span id="cl-id">—</span></span>
+                            </div>
+
+                            <div class="lobby-teams">
+                                <div class="team-panel">
+                                    <div class="team-head team-a-head">TEAM A <span id="cl-team-a-count" class="team-count"></span></div>
+                                    <div id="cl-team-a" class="team-slots"></div>
+                                    <button class="btn btn-block" data-action="setTeam" data-team="A">UNIRME A TEAM A</button>
+                                </div>
+
+                                <div class="lobby-center">
+                                    <div class="vs">VS</div>
+                                    <div id="cl-status" class="lobby-status">ESPERANDO JUGADORES…</div>
+                                    <div class="ready-bar">
+                                        <div class="ready-bar-label"><span id="cl-ready-count">0</span>/<span id="cl-ready-total">0</span> LISTOS</div>
+                                        <div class="ready-track"><div id="cl-ready-fill" class="ready-fill" style="width:0%"></div></div>
+                                    </div>
+                                    <button id="cl-btn-ready" class="btn btn-dark btn-block btn-big" data-action="ready">LISTO</button>
+                                    <button id="cl-btn-start" class="btn btn-start btn-block btn-big" data-action="startMatch">INICIAR MATCH</button>
+                                    <button class="btn btn-ghost btn-sm" data-action="leaveMatch">SALIR DE MATCH</button>
+                                </div>
+
+                                <div class="team-panel">
+                                    <div class="team-head team-b-head">TEAM B <span id="cl-team-b-count" class="team-count"></span></div>
+                                    <div id="cl-team-b" class="team-slots"></div>
+                                    <button class="btn btn-block" data-action="setTeam" data-team="B">UNIRME A TEAM B</button>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+
+                <!-- ============ RANKING ============ -->
+                <section id="tab-ranking" class="tab-panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">RANKING</h2>
+                        <span class="panel-sub">TOP JUGADORES</span>
+                    </div>
+
+                        <div class="filter-bar">
+                            <div class="seg seg-ranking" id="ranking-mode">
+                                <button class="seg-btn active" data-rmode="general">GENERAL</button>
+                                <button class="seg-btn" data-rmode="1v1">1V1</button>
+                                <button class="seg-btn" data-rmode="2v2">2V2</button>
+                                <button class="seg-btn" data-rmode="3v3">3V3</button>
+                                <button class="seg-btn" data-rmode="4v4">4V4</button>
+                            </div>
+                            <select id="ranking-season" class="fselect fselect-season"></select>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-pos">POS</th>
+                                        <th>JUGADOR</th>
+                                        <th class="num">VICTORIAS</th>
+                                        <th class="num">RATIO V/D</th>
+                                        <th class="num">XP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ranking-body">
+                                    <tr><td colspan="5"><div class="loading-block"><span class="spinner"></span></div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="season-footer" id="season-footer"></div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= LOBBY DE PARTIDA ======================= -->
+    <div id="lobby" class="view hidden">
+        <div class="lobby-shell">
+            <header class="topbar">
+                <div class="brand">VINTAGEPVP</div>
+                <div class="lobby-meta">
+                    <span class="meta-badge" id="lobby-mode">—</span>
+                    <span class="meta-badge" id="lobby-map">—</span>
+                    <span class="meta-badge" id="lobby-weapon">—</span>
+                    <span class="meta-badge">BEST OF <span id="lobby-rounds">—</span></span>
+                    <span class="meta-badge meta-lock hidden" id="lobby-lock">PRIVADA</span>
+                    <span class="meta-id">MATCH #<span id="lobby-id">—</span></span>
+                </div>
+            </header>
+
+            <div class="lobby-score">
+                <span class="lobby-team-label team-a">TEAM A</span>
+                <span class="lobby-score-nums"><span id="lobby-score-a">0</span><span class="colon">:</span><span id="lobby-score-b">0</span></span>
+                <span class="lobby-team-label team-b">TEAM B</span>
+            </div>
+
+            <div class="lobby-teams">
+                <div class="team-panel">
+                    <div class="team-head team-a-head">TEAM A <span id="team-a-count" class="team-count"></span></div>
+                    <div id="team-a" class="team-slots"></div>
+                    <button class="btn btn-block" data-action="setTeam" data-team="A">UNIRME A TEAM A</button>
+                </div>
+
+                <div class="lobby-center">
+                    <div class="vs">VS</div>
+                    <div id="lobby-status" class="lobby-status">ESPERANDO JUGADORES…</div>
+                    <div class="ready-bar">
+                        <div class="ready-bar-label"><span id="ready-count">0</span>/<span id="ready-total">0</span> LISTOS</div>
+                        <div class="ready-track"><div id="ready-fill" class="ready-fill" style="width:0%"></div></div>
+                    </div>
+                    <button id="btn-ready" class="btn btn-dark btn-block btn-big" data-action="ready">LISTO</button>
+                    <button id="btn-start-lobby" class="btn btn-start btn-block btn-big hidden" data-action="startMatch">INICIAR MATCH</button>
+                    <button class="btn btn-ghost btn-sm" data-action="leaveMatch">SALIR DE MATCH</button>
+                </div>
+
+                <div class="team-panel">
+                    <div class="team-head team-b-head">TEAM B <span id="team-b-count" class="team-count"></span></div>
+                    <div id="team-b" class="team-slots"></div>
+                    <button class="btn btn-block" data-action="setTeam" data-team="B">UNIRME A TEAM B</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= HUD (EN PARTIDA) ======================= -->
+    <div id="hud" class="view hidden">
+
+        <div class="hud-scoreboard">
+            <div class="hud-side side-a">
+                <div class="hud-avatar" id="hud-avatar-a"></div>
+                <span class="hud-name" id="hud-name-a">TEAM A</span>
+                <span class="hud-score" id="hud-score-a">0</span>
+            </div>
+            <div class="hud-center">
+                <svg class="hud-reticle" viewBox="0 0 24 24" width="15" height="15">
+                    <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                    <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                    <path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span class="hud-round" id="hud-round">RONDA 1</span>
+                <span class="hud-timer" id="hud-timer">—:—</span>
+                <span class="hud-sd hidden" id="hud-sd">MUERTE SÚBITA</span>
+            </div>
+            <div class="hud-side side-b">
+                <span class="hud-score" id="hud-score-b">0</span>
+                <span class="hud-name" id="hud-name-b">TEAM B</span>
+                <div class="hud-avatar" id="hud-avatar-b"></div>
+            </div>
+        </div>
+
+        <div id="killfeed" class="killfeed"></div>
+
+        <div id="spectate-bar" class="spectate-bar hidden">
+            <span class="spectate-label">ESPECTANDO</span>
+            <span id="spectate-name" class="spectate-name">—</span>
+            <span class="spectate-hint">← → CAMBIAR</span>
+        </div>
+
+        <div id="countdown" class="countdown hidden"></div>
+
+        <div id="round-overlay" class="round-overlay hidden">
+            <div class="round-overlay-inner">
+                <div id="round-overlay-title" class="round-overlay-title">—</div>
+                <div id="round-overlay-sub" class="round-overlay-sub">—</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ======================= PANTALLA FINAL ======================= -->
+    <div id="end" class="view hidden">
+        <div class="end-card">
+            <div class="end-result-wrap"><div id="end-result" class="end-result">—</div></div>
+            <div class="end-score">
+                <span class="end-team team-a">TEAM A</span>
+                <span class="end-score-nums"><span id="end-score-a">0</span><span class="colon">:</span><span id="end-score-b">0</span></span>
+                <span class="end-team team-b">TEAM B</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>JUGADOR</th>
+                            <th class="num">EQUIPO</th>
+                            <th class="num">BAJAS</th>
+                            <th class="num">MUERTES</th>
+                            <th class="num">K/D</th>
+                        </tr>
+                    </thead>
+                    <tbody id="end-body"></tbody>
+                </table>
+            </div>
+
+            <div class="rematch-row">
+                <div id="rematch-progress" class="rematch-progress hidden"></div>
+                <div class="end-actions">
+                    <button class="btn btn-dark btn-big" data-action="rematch">JUGAR DE NUEVO</button>
+                    <button class="btn" data-action="leaveMatch">SALIR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= TOASTS ======================= -->
+    <div id="toasts" class="toasts"></div>
+
+    <!-- ======================= LOADING ======================= -->
+    <div id="loading" class="loading hidden">
+        <div class="loading-inner">
+            <span class="spinner spinner-lg"></span>
+            <span class="loading-text">VINTAGEPVP</span>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
